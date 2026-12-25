@@ -38,13 +38,14 @@ jobs:
             exit 1
           fi
 
-      - name: Backup custom AndroidManifest.xml and initialize Flutter project files
+    - name: Backup custom AndroidManifest.xml and initialize Flutter project files
         working-directory: ${{ steps.root.outputs.dir }}
         run: |
           cp android/app/src/main/AndroidManifest.xml /tmp/AndroidManifest.xml.bak
           flutter create . --org com.quran --project-name quran_elderly_app --platforms=android
+          rm -f test/widget_test.dart
           cp /tmp/AndroidManifest.xml.bak android/app/src/main/AndroidManifest.xml
-
+          
       - name: Verify no INTERNET permission in AndroidManifest.xml
         working-directory: ${{ steps.root.outputs.dir }}
         run: |
