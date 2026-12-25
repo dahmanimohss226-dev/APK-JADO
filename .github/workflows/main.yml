@@ -37,8 +37,7 @@ jobs:
             echo "ERROR: pubspec.yaml not found!"
             exit 1
           fi
-
-    - name: Backup custom AndroidManifest.xml and initialize Flutter project files
+      - name: Backup custom AndroidManifest.xml and initialize Flutter project files
         working-directory: ${{ steps.root.outputs.dir }}
         run: |
           cp android/app/src/main/AndroidManifest.xml /tmp/AndroidManifest.xml.bak
